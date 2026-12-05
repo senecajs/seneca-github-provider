@@ -2,7 +2,7 @@
 'use strict'
 
 const { describe, it, before } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 const Seneca = require('seneca')
 
@@ -20,8 +20,8 @@ const BasicMessages = require('../dist-test/basic.messages')
 describe('github-provider', () => {
 
   it('happy', async () => {
-    assert.notEqual(GithubProvider, undefined)
-    assert.notEqual(GithubProviderDoc, undefined)
+    assert.ok(null != GithubProvider)
+    assert.ok(null != GithubProviderDoc)
 
     const seneca = await makeSeneca()
 
